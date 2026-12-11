@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrega das réguas</title>
+<meta name="claude:search" content="Relatório de entrega do sistema de mensagens automáticas de uma clínica odontológica, com o que está no ar, quantas mensagens saíram em três semanas e o que ainda depende de decisão. Mostra uma tabela de doze réguas com o total de pacientes alcançados, números da agenda e dois itens parados de propósito. Visual sóbrio, com blocos de números no topo e seções de texto curto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* Layout: coluna única de leitura, com uma faixa de números no topo e seções separadas por régua fina. */
+  :root {
+    --bg: #f7f8f7;
+    --surface: #ffffff;
+    --ink: #1b2524;
+    --ink-soft: #566260;
+    --line: #dde3e1;
+    --accent: #0b6b63;
+    --ok: #2f7d4f;
+    --hold: #a06a12;
+    --display: 'Archivo', 'Segoe UI', system-ui, sans-serif;
+    --body: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111716;
+      --surface: #182120;
+      --ink: #e8eeec;
+      --ink-soft: #9fadaa;
+      --line: #2a3634;
+      --accent: #5bc8ba;
+      --ok: #6fc98c;
+      --hold: #e0ad53;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111716;
+    --surface: #182120;
+    --ink: #e8eeec;
+    --ink-soft: #9fadaa;
+    --line: #2a3634;
+    --accent: #5bc8ba;
+    --ok: #6fc98c;
+    --hold: #e0ad53;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 16px 72px;
+  }
+  h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+  h1 { font-size: 2.1rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+  h2 { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; }
+  h3 { font-size: 1.02rem; font-weight: 600; }
+  p { margin: 0 0 14px; }
+  p:last-child { margin-bottom: 0; }
+
+  header { border-bottom: 2px solid var(--ink); padding-bottom: 20px; }
+  .eyebrow {
+    font-family: var(--display);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 10px;
+  }
+  header p.lead { color: var(--ink-soft); margin: 12px 0 0; }
+
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin: 28px 0 8px;
+  }
+  .tile {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 16px 14px;
+  }
+  .tile .num {
+    font-family: var(--display);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    display: block;
+  }
+  .tile .lbl {
+    display: block;
+    margin-top: 7px;
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    line-height: 1.35;
+  }
+
+  section { margin-top: 40px; }
+  section > p, section > ul { margin-top: 12px; }
+  .rule { border: 0; border-top: 1px solid var(--line); margin: 40px 0 0; }
+
+  .tablewrap { overflow-x: auto; margin-top: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+  thead th {
+    font-family: var(--display);
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.n strong { font-weight: 600; }
+  .sub { color: var(--ink-soft); font-size: 0.88rem; }
+
+  .pill {
+    display: inline-block;
+    font-family: var(--display);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .pill.ok { color: var(--ok); border: 1px solid var(--ok); }
+  .pill.hold { color: var(--hold); border: 1px solid var(--hold); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--hold);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-top: 16px;
+  }
+  .card h3 { margin-bottom: 8px; }
+  .card.q { border-left-color: var(--accent); }
+  .ask {
+    font-family: var(--display);
+    font-weight: 600;
+    color: var(--ink);
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .bignum {
+    font-family: var(--display);
+    font-size: 3.2rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-row { display: flex; gap: 20px; align-items: baseline; flex-wrap: wrap; margin-top: 16px; }
+  .stat-row p { flex: 1 1 280px; margin: 0; }
+
+  footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+  }
+  ul { padding-left: 1.1em; }
+  li { margin-bottom: 7px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Dental Beauty &middot; 11 de dezembro de 2026</p>
+    <h1>Entrega das réguas</h1>
+    <p class="lead">O atendimento automático está no ar desde 18 de novembro. Rodou as últimas três semanas sem ninguém precisar tocar em nada. Este é o estado de hoje, conferido direto no painel e na agenda.</p>
+  </header>
+
+  <div class="tiles">
+    <div class="tile"><span class="num">12</span><span class="lbl">réguas publicadas e ativas</span></div>
+    <div class="tile"><span class="num">778</span><span class="lbl">pacientes alcançados nas últimas 3 semanas</span></div>
+    <div class="tile"><span class="num">1.070</span><span class="lbl">desde o início, em 11/11</span></div>
+    <div class="tile"><span class="num">0</span><span class="lbl">erros pendentes no painel</span></div>
+  </div>
+
+  <section>
+    <h2>O que está no ar</h2>
+    <p>Cada linha é uma mensagem que sai sozinha, no momento certo, sem ninguém da recepção precisar lembrar. Os números são de pacientes que já passaram por ela.</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Régua</th>
+            <th class="n">24/11</th>
+            <th class="n">Hoje</th>
+            <th>Situação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Confirmação de consulta <span class="sub">(4 dias antes)</span></td><td class="n">99</td><td class="n"><strong>326</strong></td><td><span class="pill ok">no ar</span></td></tr>
+          <tr><td>Lembrete do dia <span class="sub">(8h da manhã)</span></td><td class="n">57</td><td class="n"><strong>258</strong></td><td><span class="pill ok">no ar</span></td></tr>
+          <tr><td>Aniversário</td><td class="n">69</td><td class="n"><strong>216</strong></td><td><span class="pill ok">no ar</span></td></tr>
+          <tr><td>Pesquisa de satisfação</td><td class="n">33</td><td class="n"><strong>156</strong></td><td><span class="pill ok">no ar</span></td></tr>
+          <tr><td>Anamnese online <span class="sub">(2 dias antes)</span></td><td class="n">17</td><td class="n"><strong>43</strong></td><td><span class="pill ok">no ar</span></td></tr>
+          <tr><td>Anamnese, lembrete <span class="sub">(1 dia antes)</span></td><td class="n">7</td><td class="n"><strong>31</strong></td><td><span class="pill ok">no ar</span></td></tr>
+          <tr><td>Reengajamento 12 meses</td><td class="n">6</td><td class="n"><strong>23</strong></td><td><span class="pill ok">no ar</span></td></tr>
+          <tr><td>Reengajamento 6 meses</td><td class="n">4</td><td class="n"><strong>15</strong></td><td><span class="pill ok">no ar</span></td></tr>
+          <tr><td>Retorno pós-procedimento</td><td class="n">—</td><td class="n"><strong>sim</strong></td><td><span class="pill ok">no ar</span></td></tr>
+          <tr><td>Cuidado no dia seguinte <span class="sub">(cirurgia, extração, canal)</span></td><td class="n">0</td><td class="n"><strong>2</strong></td><td><span class="pill ok">no ar</span></td></tr>
+          <tr><td>Pesquisa em tratamento <span class="sub">(a cada 3 consultas)</span></td><td class="n">0</td><td class="n"><strong>0</strong></td><td><span class="pill ok">no ar</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="sub" style="margin-top:14px;">A <em>pesquisa em tratamento</em> só sai na quarta consulta de um mesmo paciente, e a contagem começou em 18/11. Ela vai começar a sair sozinha quando os pacientes em tratamento acumularem essas consultas. A régua está publicada e funcionando.</p>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>Por que a confirmação é a mais importante</h2>
+    <div class="stat-row">
+      <span class="bignum">18,5%</span>
+      <p>das consultas terminaram em falta. São <strong>43 faltas em 233 agendamentos</strong>, medidos direto na agenda da clínica entre 24 de outubro e 22 de novembro. Quase uma em cada cinco cadeiras ficou vazia com horário marcado.</p>
+    </div>
+    <p style="margin-top:16px;">É esse número que a confirmação e o lembrete do dia atacam, e é por isso que eles são as duas réguas de maior volume: 326 e 258 pacientes.</p>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>Dois pontos que dependem de vocês</h2>
+    <p>Nenhum dos dois impede o sistema de funcionar. Os dois estão num estado seguro, e seguem assim até vocês decidirem.</p>
+
+    <div class="card">
+      <h3><span class="pill hold">parado</span>&nbsp; Liberar a vaga de quem não confirma</h3>
+      <p>Está pronto e <strong>desligado de propósito</strong>. Hoje ninguém perde horário automaticamente, e nenhuma mensagem sobre isso é enviada.</p>
+      <p>O motivo de estar desligado: do jeito que a conta fecha hoje, o pedido de confirmação sai 4 dias antes e a vaga seria liberada às 8h da manhã seguinte. Quem não responde em cerca de 10 horas perderia o horário <strong>3 dias antes</strong> da consulta. Pareceu cedo demais para ligar sem a opinião de vocês.</p>
+      <p class="ask">Vocês querem assim, ou preferem que a vaga só seja liberada mais perto da data, por exemplo no dia anterior?</p>
+    </div>
+
+    <div class="card q">
+      <h3><span class="pill hold">parado</span>&nbsp; A Clara atender pacientes no WhatsApp</h3>
+      <p>A assistente está pronta: o texto, a base de conhecimento e o agendamento na Clinicorp foram montados e testados. Vocês podem conversar com ela agora mesmo pelo painel, em <strong>Agentes de AI &rsaquo; Conversation AI &rsaquo; Clara</strong>, no quadro <em>Teste seu agente</em>. Nada do que for escrito ali chega a paciente nenhum.</p>
+      <p>Para ela atender paciente de verdade, falta contratar o WhatsApp oficial. Hoje usamos o WhatsApp não-oficial, que entrega as respostas dos pacientes ao sistema com atraso — foi isso que, em novembro, fez a confirmação cobrar gente que já tinha respondido. Resolvemos tirando a segunda mensagem do ar, e desde então ninguém foi cobrado duas vezes.</p>
+      <p class="ask">Querem seguir com o WhatsApp oficial, ou manter como está por enquanto?</p>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>O que mudou desde a última conversa</h2>
+    <ul>
+      <li>A confirmação passou a mandar <strong>uma mensagem só</strong>, a pedido de vocês. A segunda cobrança saiu do ar em 24/11.</li>
+      <li>A mensagem que dizia &ldquo;liberamos o seu horário&rdquo; foi retirada em 22/11, porque afirmava algo que não estava acontecendo. Ela volta junto com a decisão da vaga, acima.</li>
+      <li>O envio da anamnese online passou a valer <strong>só para criança de até 12 anos</strong>, como vocês pediram.</li>
+      <li>A Clara passou a responder que <strong>não é preciso levar documento</strong> quando quem leva a criança é a avó, a tia ou outro adulto da família.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Números conferidos em 11/12/2026, direto no painel de automações e na agenda da Clinicorp. &ldquo;Pacientes alcançados&rdquo; é quantos entraram em cada régua desde que ela foi publicada, em 11 de novembro.</p>
+  </footer>
+
+</div>
+</body>
+</html>

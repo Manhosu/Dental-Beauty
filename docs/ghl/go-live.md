@@ -376,6 +376,54 @@ um alerta ali significa problema de verdade, e não um fantasma de ontem.
 2. Dois `New Workflow : <número>` vazios, sem ação nenhuma. Lixo visual; dá para apagar quando a
    clínica quiser.
 
+## ✅ Três semanas sozinho, sem erro — estado em 11/12/2026
+
+Conferido hoje, depois de **17 dias sem ninguém tocar em nada**. O backend responde (`/health` 200 em
+0,46s), a Clinicorp responde, e o ensaio seco de 07 a 11/12 mostra volume normal (confirmação 50,
+lembrete 66, pesquisa 41, aniversário 16 só hoje).
+
+Inscritos por régua, 24/11 → 11/12:
+
+| Régua | 24/11 | 11/12 | no período |
+|---|---:|---:|---:|
+| Confirmação de consulta | 99 | **326** | +227 |
+| Lembrete do dia | 57 | **258** | +201 |
+| Aniversário | 69 | **216** | +147 |
+| Pesquisa de satisfação | 33 | **156** | +123 |
+| Anamnese (D-2) | 17 | **43** | +26 |
+| Anamnese lembrete (D-1) | 7 | **31** | +24 |
+| Reengajamento 12 meses | 6 | **23** | +17 |
+| Reengajamento 6 meses | 4 | **15** | +11 |
+| **Cuidado no dia seguinte** | 0 | **2** | **+2** |
+| Pesquisa em tratamento | 0 | 0 | 0 |
+| | | **1.070** | **+778** |
+
+Dois fatos que fecham pendências antigas:
+
+1. **A pós-cirurgia deixou de ser a régua não provada.** Em 24/11 ela estava com 0 e a explicação
+   era "não houve cirurgia desde o go-live". Agora tem **2**, e o ensaio seco confirma o caso real
+   em 10/12. Todas as réguas que podiam ser provadas com dado real já foram.
+2. **"Precisa de avaliação" segue em 0.** Nenhum erro novo em três semanas. O único alerta que já
+   existiu foi o webhook de 23/11, corrigido e marcado como lido em 24/11.
+
+Continua em 0, e segue esperado: a **pesquisa em tratamento** só sai na 4ª consulta observada do
+mesmo paciente, e o contador começou em 18/11. Um paciente de manutenção mensal chega lá por volta
+de fevereiro.
+
+### O projeto está entregue; o que falta é decisão, não construção
+
+As duas pendências com a clínica foram mandadas em 20/11 e **não foram lidas até hoje**. Nenhuma
+das duas impede o sistema de rodar, e as duas estão num estado seguro por padrão:
+
+- **Liberar a vaga de quem não confirma:** `LIBERAR_HORARIO_ATIVO=false`. Ninguém perde horário,
+  nenhuma mensagem sai. Fica assim até a clínica responder quando quer liberar.
+- **Canal da Clara:** sem WhatsApp oficial, ela só responde no "Teste seu agente". As réguas não
+  dependem disso.
+
+Relatório de entrega para mandar à clínica (números, sem pedido de resposta):
+[entrega-reguas-11-12-2026.html](../entrega-reguas-11-12-2026.html) ·
+publicado em https://claude.ai/artifact/UR7C5XFuayiSt6YZnuAtWQ
+
 ## Dentista que faltou: o que a agenda resolve sozinha
 
 Levantado na API em 19/11, sobre 281 agendamentos de 20/10 a 19/11:
