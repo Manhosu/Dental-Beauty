@@ -186,6 +186,42 @@
   }
   ul { padding-left: 1.1em; }
   li { margin-bottom: 7px; }
+
+  /* Impressão e PDF: força o tema claro, encaixa na A4 e não parte cartão/tabela ao meio. */
+  @media print {
+    /* Especificidade acima de :root:not([data-theme="light"]), senão o tema escuro vence aqui. */
+    html:root:not([data-theme="nunca"]) {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --ink: #1b2524;
+      --ink-soft: #4a5654;
+      --line: #c9d3d1;
+      --accent: #0b6b63;
+      --ok: #1f6b40;
+      --hold: #8a5a0d;
+      color-scheme: light;
+    }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { background: #fff; color: #1b2524; font-size: 11.5pt; line-height: 1.5; }
+    @page { margin: 14mm 13mm; }
+    .wrap { max-width: none; padding: 0; }
+    h1 { font-size: 24pt; }
+    h2 { font-size: 14pt; }
+    .tile .num { font-size: 19pt; }
+    .bignum { font-size: 30pt; }
+    .tiles { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .tile { padding: 10px 11px; }
+    section { margin-top: 24px; }
+    .rule { margin-top: 24px; }
+    .tablewrap { overflow: visible; }
+    table { font-size: 10pt; }
+    th, td { padding: 6px 10px; }
+    section, .card, .tablewrap, .stat-row { break-inside: avoid; page-break-inside: avoid; }
+    tr { break-inside: avoid; page-break-inside: avoid; }
+    h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
+    footer { margin-top: 28px; font-size: 9pt; }
+    .pill { border-width: 1px; }
+  }
 </style>
 </head>
 <body>

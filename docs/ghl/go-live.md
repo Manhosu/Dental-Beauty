@@ -420,9 +420,22 @@ das duas impede o sistema de rodar, e as duas estão num estado seguro por padr�
 - **Canal da Clara:** sem WhatsApp oficial, ela só responde no "Teste seu agente". As réguas não
   dependem disso.
 
-Relatório de entrega para mandar à clínica (números, sem pedido de resposta):
-[entrega-reguas-11-12-2026.html](../entrega-reguas-11-12-2026.html) ·
-publicado em https://claude.ai/artifact/UR7C5XFuayiSt6YZnuAtWQ
+**Relatório de entrega para mandar à clínica** — números e estado, sem pedido de resposta:
+[Entrega-Reguas-Dental-Beauty-11-12-2026.pdf](../Entrega-Reguas-Dental-Beauty-11-12-2026.pdf)
+(3 páginas, 326 KB). É o formato que vai por WhatsApp: abre em qualquer celular, **sem login**.
+
+A fonte é [entrega-reguas-11-12-2026.html](../entrega-reguas-11-12-2026.html). Para regerar o PDF
+depois de editar o HTML, o tema precisa ser **travado em claro** antes de imprimir — o bloco
+`@media (prefers-color-scheme: dark)` usa `:root:not([data-theme="light"])`, que tem especificidade
+maior que `:root` e vence o `@media print` mesmo vindo antes. O jeito que funciona é copiar o HTML
+trocando `<html lang="pt-BR">` por `<html lang="pt-BR" data-theme="light">` e imprimir a cópia:
+
+```powershell
+chrome --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf="<saida>.pdf" "<copia-light>.html"
+```
+
+> ⚠️ `--force-prefers-color-scheme=light` **não funciona** no headless desta máquina; o screenshot
+> sai escuro do mesmo jeito. Travar pelo atributo é o único caminho confiável.
 
 ## Dentista que faltou: o que a agenda resolve sozinha
 
